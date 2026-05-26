@@ -1,0 +1,91 @@
+{
+  "name": "chefu-academy-desktop",
+  "version": "0.1.1",
+  "description": "Standalone Electron desktop application for CheFu Academy.",
+  "author": "CheFu Inc",
+  "private": true,
+  "productName": "CheFu Academy",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "import:web": "node scripts/import-web-build.cjs",
+    "pack": "npm run import:web && electron-builder --dir",
+    "build": "npm run import:web && electron-builder",
+    "build:win": "npm run import:web && electron-builder --win nsis portable",
+    "build:mac": "npm run import:web && electron-builder --mac dmg",
+    "build:linux": "npm run import:web && electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.chefu.academy",
+    "productName": "CheFu Academy",
+    "copyright": "Copyright (c) 2026 CheFu Inc",
+    "asar": true,
+    "asarUnpack": [
+      "renderer-server/**/*"
+    ],
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "out/**/*",
+      "renderer-server/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "protocols": [
+      {
+        "name": "CheFu Academy",
+        "schemes": [
+          "chefu-academy"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "displayLanguageSelector": true,
+      "menuCategory": "CheFu Academy",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CheFu Academy"
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "category": "Education",
+      "icon": "public/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  }
+}
